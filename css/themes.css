@@ -1,0 +1,22 @@
+:root {
+  /* brand */
+  --blue: #3454F5; --lime: #D7F45B; --coral: #FF705E; --lilac: #C7B5F5;
+  --off: #F8F7F2; --ink: #22232B;
+  /* surfaces */
+  --bg: var(--off); --text: var(--ink); --card: #FFFFFF; --primary: var(--blue);
+  --on-primary: #FFFFFF; --shadow: var(--ink); --rule: var(--ink); --line: #D9D7CD; --muted: #5d5e69;
+  /* space, shape, type */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4.5rem;
+  --radius: 4px; --border: 1.5px;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #171923; --text: #F8F7F2; --card: #242632; --primary: #6D82FF;
+  --on-primary: #11131c; --shadow: #07080c; --rule: #8d90a3; --line: #383b4b; --muted: #b4b6c4;
+  /* accents are toned down so large blocks do not glare */
+  --blue: #3A4FC4; --coral: #F27A6B; --lime: #CBE65E; --lilac: #B6A6E4;
+  color-scheme: dark;
+}
+.theming, .theming * { transition: background-color .25s, color .25s, border-color .25s !important; }

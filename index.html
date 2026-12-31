@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PLAYGROUND® — your campus, off the syllabus</title>
+  <meta name="description" content="Mini-games, quizzes, confessions and daily challenges for college students.">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      var p = 'system';
+      try { p = JSON.parse(localStorage.getItem('pg:theme')) || 'system'; } catch (e) {}
+      var dark = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a href="#/home" class="logo" id="logo">PLAYGROUND<sup>®</sup></a>
+    <nav class="topnav" id="topnav" aria-label="Main"></nav>
+    <div class="tools">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button data-theme-set="light" title="Light theme">☀</button>
+        <button data-theme-set="dark" title="Dark theme">☾</button>
+        <button data-theme-set="system" title="Match system">A</button>
+      </div>
+      <button class="icon-btn" id="theme-cycle" aria-label="Change theme"></button>
+      <button class="icon-btn" id="mute" aria-pressed="false"></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page" data-page="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="label" id="today-label"></p>
+          <h1><span class="line">Skip the <span class="strike">lecture.</span></span> <span class="line">Enter the</span> <span class="line"><span class="mark">playground.</span></span></h1>
+          <p class="lede">Games, quizzes, confessions and tiny dares for the gap between classes. No sign-up. Everything stays on this device.</p>
+          <div class="row">
+            <a class="btn btn-primary" href="#/arcade">Explore the arcade</a>
+            <button class="btn" id="surprise">Surprise me ✦</button>
+          </div>
+        </div>
+        <div class="stickers" id="stickers" aria-hidden="true">
+          <div class="sticker s-star">NEW<br>SEM<br>ENERGY</div>
+          <div class="sticker s-ticket">ADMIT ONE<small>bunk responsibly</small></div>
+          <div class="sticker s-face"><i></i><i></i><b></b></div>
+          <div class="sticker s-note">attendance: 74.9%<br>(pray)</div>
+          <div class="sticker s-pill">drag us around</div>
+        </div>
+      </div>
+
+      <div class="bento">
+        <article class="card mood">
+          <p class="label">Today's campus mood</p>
+          <h2 id="mood-title"></h2>
+          <p id="mood-text"></p>
+          <p class="label">And you?</p>
+          <div class="chips" id="mood-picks"></div>
+        </article>
+
+        <article class="card challenge">
+          <p class="label">Random daily challenge</p>
+          <h2 data-challenge-text aria-live="polite"></h2>
+          <div class="row">
+            <button class="btn btn-ink" data-challenge-done></button>
+            <button class="btn" data-challenge-reroll>Another one ↻</button>
+          </div>
+        </article>
+
+        <a class="card featured" href="#/lab/cooked">
+          <p class="label">Featured experience · take the quiz →</p>
+          <h2>How cooked are you, academically?</h2>
+          <div class="meter" aria-hidden="true"><span></span></div>
+          <p class="scale" aria-hidden="true"><span>Raw</span><span>Medium</span><span>Deep fried</span></p>
+        </a>
+
+        <article class="card recent">
+          <p class="label">Recently played</p>
+          <ul id="recent-list"></ul>
+        </article>
+
+        <article class="card counter">
+          <p class="label">Days you've dropped by</p>
+          <p class="big" id="visit-count">0</p>
+          <p class="label"><span id="done-count">0</span> challenges done</p>
+        </article>
+      </div>
+
+      <h2 class="section-title">Pick your distraction</h2>
+      <div class="features" id="features"></div>
+    </section>
+
+    <section class="page" data-page="confessions" id="page-confessions" hidden></section>
+    <section class="page" data-page="arcade" id="page-arcade" hidden></section>
+    <section class="page" data-page="lab" id="page-lab" hidden></section>
+    <section class="page" data-page="party" id="page-party" hidden></section>
+    <section class="page" data-page="challenges" id="page-challenges" hidden></section>
+    <section class="page" data-page="wrapped" id="page-wrapped" hidden></section>
+  </main>
+
+  <nav class="bottomnav" id="bottomnav" aria-label="Main mobile"></nav>
+  <div class="sheet" id="more-sheet" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/confessions.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/arcade.js"></script>
+  <script src="js/party-games.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/wrapped.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

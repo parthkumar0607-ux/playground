@@ -1,0 +1,49 @@
+@media (max-width: 1100px) {
+  .theme-switch { display: none; }
+  #theme-cycle { display: grid; }
+  .topnav { gap: var(--s3); }
+  .topnav a { font-size: .8125rem; }
+}
+@media (max-width: 900px) {
+  .topnav { display: none; }
+  main { padding-top: var(--s6); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--s5); margin-bottom: var(--s7); }
+  .hero h1 { font-size: clamp(2.1rem, 10.3vw, 4.5rem); }
+  .stickers { justify-self: center; }
+  .mood, .challenge, .featured, .recent, .half, #page-challenges .counter { grid-column: span 12; }
+  #page-confessions:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+  .desk { position: static; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .bottomnav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0 0; z-index: 30; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .bottomnav a, .bottomnav button { display: grid; justify-items: center; align-content: center; gap: var(--s1); min-height: 64px; background: none; border: 0; border-top: 3px solid transparent; font-size: .6875rem; font-weight: 500; color: var(--muted); }
+  .bottomnav [aria-current="page"] { color: var(--text); font-weight: 700; border-top-color: var(--primary); }
+  .sheet { display: grid; position: fixed; z-index: 29; right: var(--s2); bottom: calc(72px + env(safe-area-inset-bottom)); min-width: 220px; background: var(--card); border: var(--border) solid var(--rule); border-radius: var(--radius); padding: var(--s1); animation: enter .15s both; }
+  .sheet a { display: flex; align-items: center; min-height: 48px; padding: 0 var(--s4); font-weight: 500; }
+  .sheet a[aria-current="page"] { background: var(--bg); font-weight: 700; }
+  .toasts { left: var(--s4); justify-items: center; bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 600px) {
+  /* stickers become a compact strip instead of a second screen */
+  .stickers { height: 190px; max-width: 328px; }
+  .s-face { left: 98px; top: 26px; width: 136px; height: 136px; }
+  .s-face i { top: 42px; left: 42px; width: 12px; height: 19px; } .s-face i + i { left: 82px; }
+  .s-face b { left: 41px; top: 80px; width: 54px; height: 27px; }
+  .s-star { left: 2px; top: 2px; width: 86px; height: 86px; font-size: .75rem; }
+  .s-ticket { top: 6px; font-size: .875rem; padding: var(--s2) var(--s3); }
+  .s-note { bottom: 4px; right: 0; padding: var(--s2); font-size: .6875rem; }
+  .s-pill { left: 0; bottom: 14px; font-size: .75rem; }
+  .feature { grid-template-columns: 2rem minmax(0, 1fr) 1.5rem; row-gap: var(--s1); }
+  .feature p { grid-column: 2 / -1; grid-row: 2; font-size: .9375rem; }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  #page-lab .tile { min-height: 160px; padding: var(--s5); }
+  #page-arcade .page-head { padding: var(--s5); }
+  .card:where(:not(.mood, .recent, .counter, .stat, .scores, .confession)) { padding: var(--s4); }
+  .challenge, .featured { padding: var(--s5); }
+  /* filters scroll in one row rather than wrapping raggedly */
+  .toolbar .chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: var(--s1); scrollbar-width: none; }
+  .toolbar .chip { flex: none; }
+  .toolbar > .btn { width: 100%; }
+  .stat { grid-column: span 3; }
+  .stat.lead, .stat.persona { grid-column: span 6; min-height: 140px; margin-bottom: var(--s3); }
+  .stat-value { font-size: 2rem; }
+}
