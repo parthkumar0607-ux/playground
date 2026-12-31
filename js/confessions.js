@@ -9,35 +9,49 @@ PG.views.confessions = (() => {
     ['Random', 'My assignment is titled final_FINAL_v7_actually_this_one.'],
     ['College', 'I joined three clubs in week one. I have attended none.']
   ].map((s, i) => ({ id: 'sample' + i, cat: s[0], text: s[1], sample: true }));
-  let root, filter = 'All', spotlight = null;
+  const API = window.PG_CONFESSIONS_API || '';
+  let root, filter = 'All', spotlight = null, posts = [], loading = false, loadError = false;
 
-  const own = () => PG.store.get('confessions', []);
-  const all = () => [...own(), ...samples];
+  const all = () => [...posts, ...samples];
   const mine = () => PG.store.get('reactions', {});
 
   function card(c) {
     const picked = mine()[c.id] || [];
     return `<article class="card confession cat-${c.cat.toLowerCase()}">
-      <p class="label">${c.cat} · ${c.sample ? 'sample' : 'yours'}</p>
+      <p class="label">${c.cat} · ${c.sample ? 'sample' : 'campus'}</p>
       <p class="quote">${PG.esc(c.text)}</p>
       <div class="chips">${reactions.map(r =>
         `<button class="chip" data-react="${r}" data-id="${c.id}" aria-pressed="${picked.includes(r)}" aria-label="React ${r}">${r} ${picked.includes(r) ? 1 : 0}</button>`).join('')}
-        ${c.sample ? '' : `<button class="chip" data-delete="${c.id}">Delete</button>`}
       </div></article>`;
   }
 
   function list() {
+    if (!root) return;
     const items = all().filter(c => filter === 'All' || c.cat === filter);
-    PG.$('#c-list', root).innerHTML = items.map(card).join('') || '<p>No confessions here yet. Be the first.</p>';
+    const listEl = PG.$('#c-list', root);
+    if (loading) listEl.innerHTML = '<p>Loading campus confessions…</p>';
+    else if (loadError) listEl.innerHTML = '<p>Could not load the shared confession wall. Try refreshing the page.</p>';
+    else listEl.innerHTML = items.map(card).join('') || '<p>No confessions here yet. Be the first.</p>';
     const chosen = all().find(c => c.id === spotlight);
     PG.$('#c-spot', root).innerHTML = chosen ? card(chosen) : '';
     root.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
   }
 
+  async function refresh() {
+    if (!API) { loadError = true; list(); return; }
+    loading = true; loadError = false; list();
+    try {
+      const response = await fetch(`${API}/api/confessions`);
+      if (!response.ok) throw new Error('Could not load confessions');
+      posts = await response.json();
+    } catch (err) { loadError = true; }
+    finally { loading = false; list(); }
+  }
+
   function mount(el) {
     root = el;
     root.innerHTML = `<div class="desk">` + PG.head('Confession Room', 'Spill it.', 'No names, no judgement.') +
-      `<p class="notice">Confessions are saved only in this browser. Other students cannot see them. Anyone using this device can.</p>
+      `<p class="notice">Anonymous confessions are shared with everyone who visits this site. Please don’t include names or identifying details.</p>
       <form id="c-form">
         <label class="label" for="c-text">Your confession</label>
         <textarea id="c-text" maxlength="280" rows="3" placeholder="So basically…" required></textarea>
@@ -56,13 +70,25 @@ PG.views.confessions = (() => {
 
     const text = PG.$('#c-text', root), count = PG.$('#c-count', root);
     text.addEventListener('input', () => (count.textContent = `${text.value.length} / 280`));
-    PG.$('#c-form', root).addEventListener('submit', e => {
+    PG.$('#c-form', root).addEventListener('submit', async e => {
       e.preventDefault();
       const value = text.value.trim();
       if (!value) return PG.toast('Write something first');
-      PG.store.set('confessions', [{ id: 'c' + Date.now(), cat: PG.$('#c-cat', root).value, text: value }, ...own()]);
-      text.value = ''; count.textContent = '0 / 280'; filter = 'All';
-      PG.sound('win'); PG.toast('Confessed. Feel lighter?'); list();
+      if (!API) return PG.toast('The shared confession wall is not connected yet');
+      const button = PG.$('button[type="submit"]', e.currentTarget) || e.currentTarget.querySelector('button');
+      button.disabled = true;
+      try {
+        const response = await fetch(`${API}/api/confessions`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cat: PG.$('#c-cat', root).value, text: value })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not post confession');
+        text.value = ''; count.textContent = '0 / 280'; filter = 'All';
+        PG.sound('win'); PG.toast('Confessed. Feel lighter?');
+        await refresh();
+      } catch (err) { PG.toast(err.message || 'Could not post confession. Try again.'); }
+      finally { button.disabled = false; }
     });
     root.addEventListener('click', e => {
       const b = e.target.closest('button');
@@ -77,12 +103,14 @@ PG.views.confessions = (() => {
         picked.has(b.dataset.react) ? picked.delete(b.dataset.react) : picked.add(b.dataset.react);
         r[b.dataset.id] = [...picked];
         PG.store.set('reactions', r);
-      } else if (b.dataset.delete) {
-        PG.store.set('confessions', own().filter(c => c.id !== b.dataset.delete));
-        PG.toast('Deleted. It never happened.');
       } else return;
       PG.sound('pop'); list();
     });
+    window.addEventListener('focus', refresh);
+    window.setInterval(() => {
+      if (document.visibilityState === 'visible') refresh();
+    }, 30_000);
+    refresh();
   }
   return { mount, show: list };
 })();

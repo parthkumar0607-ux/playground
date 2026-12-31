@@ -1,6 +1,6 @@
 PG.pages = [
   { id: 'home', name: 'Home', icon: '⌂' },
-  { id: 'confessions', name: 'Confessions', accent: 'var(--coral)', text: 'Spill it anonymously. Saved only on this device.' },
+  { id: 'confessions', name: 'Confessions', accent: 'var(--coral)', text: 'Share anonymously with the campus.' },
   { id: 'arcade', name: 'Arcade', accent: 'var(--lime)', text: 'Six games between you and your assignment.' },
   { id: 'lab', name: 'Personality Lab', accent: 'var(--lilac)', text: 'Deeply unscientific quizzes. Very shareable.' },
   { id: 'party', name: 'Party Games', accent: 'var(--coral)', text: 'Who is most likely to? One phone, many accusations.' },
